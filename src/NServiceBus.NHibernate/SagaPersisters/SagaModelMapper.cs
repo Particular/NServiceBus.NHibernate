@@ -3,6 +3,7 @@ namespace NServiceBus.SagaPersisters.NHibernate.AutoPersistence
     using System;
     using System.Collections;
     using System.Collections.Generic;
+    using System.Diagnostics.CodeAnalysis;
     using System.Linq;
     using System.Reflection;
     using global::NHibernate;
@@ -10,6 +11,7 @@ namespace NServiceBus.SagaPersisters.NHibernate.AutoPersistence
     using global::NHibernate.Cfg.MappingSchema;
     using global::NHibernate.Mapping.ByCode;
     using global::NHibernate.Type;
+    using global::NHibernate.Util;
     using Sagas;
 
     using Index = global::NHibernate.Mapping.Index;
@@ -82,7 +84,7 @@ namespace NServiceBus.SagaPersisters.NHibernate.AutoPersistence
             return conventionMapping.RootClasses.Select(x => x.Name).ToList();
         }
 
-        void ApplyClassConvention(IModelInspector mi, Type type, IClassAttributesMapper map)
+        void ApplyClassConvention(IModelInspector mi, [DynamicallyAccessedMembers(DynamicallyAccessedMemberTypes.PublicProperties)] Type type, IClassAttributesMapper map)
         {
             if (!sagaEntities.Contains(type))
             {
@@ -283,7 +285,7 @@ namespace NServiceBus.SagaPersisters.NHibernate.AutoPersistence
             }
         }
 
-        void AddEntitiesToBeMapped(Type rootEntity)
+        void AddEntitiesToBeMapped([DynamicallyAccessedMembers(DynamicallyAccessedMemberTypes.PublicProperties)] Type rootEntity)
         {
             if (entityTypes.Contains(rootEntity))
             {
@@ -304,7 +306,7 @@ namespace NServiceBus.SagaPersisters.NHibernate.AutoPersistence
 
             foreach (var propertyInfo in propertyInfos)
             {
-                if (propertyInfo.PropertyType.GetProperty("Id") != null)
+                if (propertyInfo.PropertyType.HasProperty("Id"))
                 {
                     AddEntitiesToBeMapped(propertyInfo.PropertyType);
                 }

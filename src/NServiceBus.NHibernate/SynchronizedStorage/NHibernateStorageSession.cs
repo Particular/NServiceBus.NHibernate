@@ -1,6 +1,5 @@
 namespace NServiceBus.Features
 {
-    using System.Dynamic;
     using NServiceBus.NHibernate.Outbox;
     using Microsoft.Extensions.DependencyInjection;
     using NServiceBus.Outbox.NHibernate;
@@ -22,7 +21,7 @@ namespace NServiceBus.Features
         {
             Defaults(s =>
             {
-                var diagnosticsObject = new ExpandoObject();
+                var diagnosticsObject = new StorageSessionDiagnostics();
                 var builder = new NHibernateConfigurationBuilder(s, diagnosticsObject, "Saga", "StorageConfiguration");
                 var config = builder.Build();
                 s.SetDefault(config);
