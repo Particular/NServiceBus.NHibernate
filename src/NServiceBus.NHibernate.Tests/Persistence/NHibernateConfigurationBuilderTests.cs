@@ -39,7 +39,7 @@ public class NHibernateConfigurationBuilderTests
             new ConnectionStringSettings("NServiceBus/Persistence", connectionString)
         ];
 
-        var builder = new NHibernateConfigurationBuilder(new SettingsHolder(), new ExpandoObject(), "NotUsed", "NotUsed");
+        var builder = new NHibernateConfigurationBuilder(new SettingsHolder(), new StorageSessionDiagnostics(), "NotUsed", "NotUsed");
 
         var expected = new Dictionary<string, string>
         {
@@ -62,7 +62,7 @@ public class NHibernateConfigurationBuilderTests
                 "timeout_connection_string")
         ];
 
-        var builder = new NHibernateConfigurationBuilder(new SettingsHolder(), new ExpandoObject(), "Timeout", "NotUsed");
+        var builder = new NHibernateConfigurationBuilder(new SettingsHolder(), new StorageSessionDiagnostics(), "Timeout", "NotUsed");
 
         var expected = new Dictionary<string, string>
         {
@@ -86,7 +86,7 @@ public class NHibernateConfigurationBuilderTests
             new ConnectionStringSettings("NServiceBus/Persistence", connectionString)
         ];
 
-        var builder = new NHibernateConfigurationBuilder(new SettingsHolder(), new ExpandoObject(), "NotUsed", "NotUsed");
+        var builder = new NHibernateConfigurationBuilder(new SettingsHolder(), new StorageSessionDiagnostics(), "NotUsed", "NotUsed");
 
         var expected = new Dictionary<string, string>
         {
@@ -112,7 +112,7 @@ public class NHibernateConfigurationBuilderTests
             new ConnectionStringSettings("NServiceBus/Persistence", connectionString)
         ];
 
-        var builder = new NHibernateConfigurationBuilder(new SettingsHolder(), new ExpandoObject(), "NotUsed", "NotUsed");
+        var builder = new NHibernateConfigurationBuilder(new SettingsHolder(), new StorageSessionDiagnostics(), "NotUsed", "NotUsed");
 
         var expected = new Dictionary<string, string>
         {

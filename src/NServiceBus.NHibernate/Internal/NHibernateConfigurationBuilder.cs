@@ -22,7 +22,7 @@ namespace NServiceBus.Persistence.NHibernate
 
         readonly Configuration configuration;
 
-        public NHibernateConfigurationBuilder(IReadOnlySettings settings, dynamic diagnosticsObject, string connectionStringKeySuffix, string specificConfigSetting)
+        public NHibernateConfigurationBuilder(IReadOnlySettings settings, StorageSessionDiagnostics diagnosticsObject, string connectionStringKeySuffix, string specificConfigSetting)
         {
             if (settings.TryGet(specificConfigSetting, out configuration))
             {
@@ -51,7 +51,7 @@ namespace NServiceBus.Persistence.NHibernate
             AddDialect(diagnosticsObject, configuration);
         }
 
-        static void AddDialect(dynamic diagnosticsObject, Configuration configuration)
+        static void AddDialect(StorageSessionDiagnostics diagnosticsObject, Configuration configuration)
         {
             if (configuration.Properties.TryGetValue(Environment.Dialect, out var dialect))
             {
