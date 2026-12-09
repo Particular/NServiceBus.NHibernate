@@ -53,6 +53,8 @@ namespace NServiceBus.Features
                 {
                     await Task.Delay(deduplicationDataCleanupPeriod, cancellationToken).ConfigureAwait(false);
                     await outboxPersister.RemoveEntriesOlderThan(DateTime.UtcNow - timeToKeepDeduplicationData, cancellationToken).ConfigureAwait(false);
+                    // TODO:Potential fix for the issue with the circuit breaker not being reset after a successful cleanup.
+                    //circuitBreaker.Success();
                 }
                 catch (Exception ex) when (ex.IsCausedBy(cancellationToken))
                 {
