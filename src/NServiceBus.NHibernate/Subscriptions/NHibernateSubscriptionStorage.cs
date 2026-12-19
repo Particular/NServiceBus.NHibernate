@@ -1,7 +1,6 @@
 namespace NServiceBus.Features
 {
     using System;
-    using System.Dynamic;
     using System.Threading;
     using System.Threading.Tasks;
     using Microsoft.Extensions.DependencyInjection;
@@ -29,7 +28,7 @@ namespace NServiceBus.Features
         /// </summary>
         protected override void Setup(FeatureConfigurationContext context)
         {
-            dynamic diagnostics = new ExpandoObject();
+            var diagnostics = new SubscriptionsDiagnostics();
 
             var builder = new NHibernateConfigurationBuilder(context.Settings, diagnostics, "Subscription", "NHibernate.Subscriptions.Configuration");
             builder.AddMappings<SubscriptionMap>();
@@ -49,7 +48,7 @@ namespace NServiceBus.Features
                 persister = new CachedSubscriptionPersister(sessionFactory, cacheFor);
 
                 diagnostics.Cache = true;
-                diagnostics.EntriesCashedFor = cacheFor;
+                diagnostics.EntriesCachedFor = cacheFor;
             }
             else
             {
@@ -61,7 +60,7 @@ namespace NServiceBus.Features
             context.Services.AddSingleton<ISubscriptionStorage>(sp => sp.GetRequiredService<SubscriptionPersister>());
             context.RegisterStartupTask(new SubscriptionPersisterInitTask(persister));
 
-            context.Settings.AddStartupDiagnosticsSection("NServiceBus.Persistence.NHibernate.Subscriptions", (object)diagnostics);
+            context.Settings.AddStartupDiagnosticsSection("NServiceBus.Persistence.NHibernate.Subscriptions", diagnostics, DiagnosticSerializationContext.Default.SubscriptionsDiagnostics);
         }
 
         static bool RunInstaller(FeatureConfigurationContext context)
